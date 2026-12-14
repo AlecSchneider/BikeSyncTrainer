@@ -762,6 +762,11 @@
 		F8B465CE34D8DF87AAE95913 /* CoreFoundation.framework in Link Binary With Libraries */ = {isa = PBXBuildFile; fileRef = 4D765E1B1EA6C757220C63E7 /* CoreFoundation.framework */; };
 		FB2566376FE0FB17ED3DE94D /* FitDeveloperField.mm in Compile Sources */ = {isa = PBXBuildFile; fileRef = F291D2A65EBED1D41CE3A6E4 /* FitDeveloperField.mm */; settings = {ATTRIBUTES = (); }; };
 		FE77C778768741F1A161682E /* fit_mesg_definition.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = 66675BC7F6B17B0B2434A1F4 /* fit_mesg_definition.cpp */; settings = {ATTRIBUTES = (); }; };
+		849FE79E9A4F6E3DE6F2E0D3 /* Embed BikeSyncWatchApp */ = {
+			isa = PBXBuildFile;
+			fileRef = F39A907173FBB2E7D543497F /* BikeSyncWatchApp.app */;
+			settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); };
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -785,6 +790,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 87EFC5632E918D35005BB573;
 			remoteInfo = QZWidgetExtension;
+		};
+		D3F6ABD05FEAC116855C8C2B /* BikeSyncTrainer proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6DB9C3763D02B1415CD9D565 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4EEDD40063437440BF2FC27C;
+			remoteInfo = BikeSyncWatchApp;
+		};
+		26ABDA27A8D190A033C265CB /* BikeSyncUITestsRunner proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6DB9C3763D02B1415CD9D565 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7643B858DFF03990715C04D8;
+			remoteInfo = BikeSyncTrainer;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -831,6 +850,15 @@
 				873D388C29B0D745006A2611 /* ConnectIQ.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67DE0B4B2E5F26203D5E3EBD /* Embed BikeSync watch content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (849FE79E9A4F6E3DE6F2E0D3 /* Embed BikeSyncWatchApp */, );
+			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -2129,6 +2157,51 @@
 		FF0F08DEB2E8AF9F68B60D18 /* fit_decode.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = fit_decode.hpp; path = "/Users/cagnulein/qdomyos-zwift/src/fit-sdk/fit_decode.hpp"; sourceTree = "<absolute>"; };
 		FF43108E31DF70C930B44AE4 /* fit_aviation_attitude_mesg_listener.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = fit_aviation_attitude_mesg_listener.hpp; path = "/Users/cagnulein/qdomyos-zwift/src/fit-sdk/fit_aviation_attitude_mesg_listener.hpp"; sourceTree = "<absolute>"; };
 		FF5BDAB0076F3391B219EA52 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = /System/Library/Frameworks/SystemConfiguration.framework; sourceTree = "<absolute>"; };
+		48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Config/Native.xcconfig;
+			sourceTree = "<group>";
+		};
+		09094415E5933FAC7B6FD465 /* App.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Config/App.plist;
+			sourceTree = "<group>";
+		};
+		B55A747107E446FA6AC088E5 /* Watch.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Config/Watch.plist;
+			sourceTree = "<group>";
+		};
+		6004781A31DEA63DE7E95731 /* Watch.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Config/Watch.entitlements;
+			sourceTree = "<group>";
+		};
+		F924F28F8CF901C04A55CF07 /* BikeSyncTrainer.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = BikeSyncTrainer.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		F39A907173FBB2E7D543497F /* BikeSyncWatchApp.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = BikeSyncWatchApp.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		825FEC4F1F52D84C7E925CFC /* BikeSyncUITestsRunner.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BikeSyncUITestsRunner.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -2143,6 +2216,26 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		87EFC5682E918D35005BB573 /* QZWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (87EFC5772E918D38005BB573 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = QZWidget; sourceTree = "<group>"; };
+		C1D378A741A814388A09285F /* BikeSyncApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		3E137C982BE577F8604F6D24 /* BikeSyncWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		11FB8C0E44E9A976B5851476 /* BikeSyncCore */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		6E95BC7C52269C69725C0608 /* BikeSyncUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2300,6 +2393,24 @@
 				25732265709055CB968558D3 /* Qt5NetworkAuth in Link Binary With Libraries */,
 			);
 			name = "Link Binary With Libraries";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6D4017C6C4B05C0D597F7FE /* BikeSyncTrainer Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D4E9CAD243D87B94EACC683 /* BikeSyncWatchApp Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1865E37F793154150DBF7865 /* BikeSyncUITestsRunner Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -3727,6 +3838,7 @@
 		E8C543AB96796ECAA2E65C57 /* qdomyoszwift */ = {
 			isa = PBXGroup;
 			children = (
+				5F662CA28E18595668D1BF6F /* BikeSyncTrainer files */,
 				87EFC57E2E919C98005BB573 /* QZWidgetExtension.entitlements */,
 				8768C8CE2BBC12170099DBE1 /* adb */,
 				87BAC3BE2BA497160003E925 /* PrivacyInfo.xcprivacy */,
@@ -3750,12 +3862,30 @@
 		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				825FEC4F1F52D84C7E925CFC /* BikeSyncUITestsRunner.xctest */,
+				F39A907173FBB2E7D543497F /* BikeSyncWatchApp.app */,
+				F924F28F8CF901C04A55CF07 /* BikeSyncTrainer.app */,
 				040B10E2EF2CEF79F2205FE2 /* qdomyoszwift.app */,
 				876E4E112594747F00BD5714 /* watchkit.app */,
 				876E4E1A2594748000BD5714 /* watchkit Extension.appex */,
 				87EFC5642E918D35005BB573 /* QZWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		5F662CA28E18595668D1BF6F /* BikeSyncTrainer files */ = {
+			isa = PBXGroup;
+			children = (
+				C1D378A741A814388A09285F /* BikeSyncApp */,
+				11FB8C0E44E9A976B5851476 /* BikeSyncCore */,
+				3E137C982BE577F8604F6D24 /* BikeSyncWatch */,
+				6E95BC7C52269C69725C0608 /* BikeSyncUITests */,
+				48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */,
+				09094415E5933FAC7B6FD465 /* App.plist */,
+				B55A747107E446FA6AC088E5 /* Watch.plist */,
+				6004781A31DEA63DE7E95731 /* Watch.entitlements */,
+			);
+			path = ../BikeSyncTrainer;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -3845,6 +3975,66 @@
 			productReference = 87EFC5642E918D35005BB573 /* QZWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		7643B858DFF03990715C04D8 /* BikeSyncTrainer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 636B960C45009A8AACD16A03 /* BikeSyncTrainer configurations */;
+			buildPhases = (
+				81A8994A75152FA73B4D35B4 /* BikeSyncTrainer Sources */,
+				D6D4017C6C4B05C0D597F7FE /* BikeSyncTrainer Frameworks */,
+				8E561C2F0DC56D07CD9D5E66 /* BikeSyncTrainer Resources */,
+				67DE0B4B2E5F26203D5E3EBD /* Embed BikeSync watch content */,
+			);
+			buildRules = ();
+			dependencies = (
+				FC77C629CA870D2822ECCF72 /* BikeSyncTrainer dependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C1D378A741A814388A09285F /* BikeSyncApp */,
+				11FB8C0E44E9A976B5851476 /* BikeSyncCore */,
+			);
+			name = BikeSyncTrainer;
+			productName = BikeSyncTrainer;
+			productReference = F924F28F8CF901C04A55CF07 /* BikeSyncTrainer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4EEDD40063437440BF2FC27C /* BikeSyncWatchApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51C6D574468B1E3013D0D6D8 /* BikeSyncWatchApp configurations */;
+			buildPhases = (
+				3F1A935BF6D804C07C70A82B /* BikeSyncWatchApp Sources */,
+				0D4E9CAD243D87B94EACC683 /* BikeSyncWatchApp Frameworks */,
+				9DCA22961BDEAB1C08966F38 /* BikeSyncWatchApp Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				3E137C982BE577F8604F6D24 /* BikeSyncWatch */,
+			);
+			name = BikeSyncWatchApp;
+			productName = BikeSyncWatchApp;
+			productReference = F39A907173FBB2E7D543497F /* BikeSyncWatchApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		595CEC54C56313F393A5A3F0 /* BikeSyncUITestsRunner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 26DB055BCA53211E825AAA3D /* BikeSyncUITestsRunner configurations */;
+			buildPhases = (
+				4E608BBBDFEF7246E02318E3 /* BikeSyncUITestsRunner Sources */,
+				1865E37F793154150DBF7865 /* BikeSyncUITestsRunner Frameworks */,
+				BB1125FD387785A84D2964C6 /* BikeSyncUITestsRunner Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				5A91DC5896F75897D33BA0EB /* BikeSyncUITestsRunner dependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6E95BC7C52269C69725C0608 /* BikeSyncUITests */,
+			);
+			name = BikeSyncUITestsRunner;
+			productName = BikeSyncUITestsRunner;
+			productReference = 825FEC4F1F52D84C7E925CFC /* BikeSyncUITestsRunner.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -3893,6 +4083,9 @@
 				876E4E102594747F00BD5714 /* watchkit */,
 				876E4E192594748000BD5714 /* watchkit Extension */,
 				87EFC5632E918D35005BB573 /* QZWidgetExtension */,
+				7643B858DFF03990715C04D8 /* BikeSyncTrainer */,
+				4EEDD40063437440BF2FC27C /* BikeSyncWatchApp */,
+				595CEC54C56313F393A5A3F0 /* BikeSyncUITestsRunner */,
 			);
 		};
 /* End PBXProject section */
@@ -3944,6 +4137,24 @@
 			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E561C2F0DC56D07CD9D5E66 /* BikeSyncTrainer Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DCA22961BDEAB1C08966F38 /* BikeSyncWatchApp Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB1125FD387785A84D2964C6 /* BikeSyncUITestsRunner Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
@@ -4586,6 +4797,24 @@
 			name = "Compile Sources";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		81A8994A75152FA73B4D35B4 /* BikeSyncTrainer Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3F1A935BF6D804C07C70A82B /* BikeSyncWatchApp Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E608BBBDFEF7246E02318E3 /* BikeSyncUITestsRunner Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -4603,6 +4832,16 @@
 			isa = PBXTargetDependency;
 			target = 87EFC5632E918D35005BB573 /* QZWidgetExtension */;
 			targetProxy = 87EFC5742E918D38005BB573 /* PBXContainerItemProxy */;
+		};
+		FC77C629CA870D2822ECCF72 /* BikeSyncTrainer dependency */ = {
+			isa = PBXTargetDependency;
+			target = 4EEDD40063437440BF2FC27C /* BikeSyncWatchApp */;
+			targetProxy = D3F6ABD05FEAC116855C8C2B /* BikeSyncTrainer proxy */;
+		};
+		5A91DC5896F75897D33BA0EB /* BikeSyncUITestsRunner dependency */ = {
+			isa = PBXTargetDependency;
+			target = 7643B858DFF03990715C04D8 /* BikeSyncTrainer */;
+			targetProxy = 26ABDA27A8D190A033C265CB /* BikeSyncUITestsRunner proxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -5937,6 +6176,86 @@
 			};
 			name = Release;
 		};
+		72F4FBA5D2AD1D45AFDB0997 /* BikeSyncTrainer Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BIKESYNC_BUNDLE_ID)";
+				INFOPLIST_FILE = ../BikeSyncTrainer/Config/App.plist;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		1D4E0B30D5F037523E30E1D0 /* BikeSyncTrainer Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BIKESYNC_BUNDLE_ID)";
+				INFOPLIST_FILE = ../BikeSyncTrainer/Config/App.plist;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		E909028653CCF8A6F456C737 /* BikeSyncWatchApp Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BIKESYNC_BUNDLE_ID).watchkitapp";
+				SDKROOT = watchos;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				INFOPLIST_FILE = ../BikeSyncTrainer/Config/Watch.plist;
+				CODE_SIGN_ENTITLEMENTS = ../BikeSyncTrainer/Config/Watch.entitlements;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		4BB0C71134596D54CAC58BB6 /* BikeSyncWatchApp Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BIKESYNC_BUNDLE_ID).watchkitapp";
+				SDKROOT = watchos;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				INFOPLIST_FILE = ../BikeSyncTrainer/Config/Watch.plist;
+				CODE_SIGN_ENTITLEMENTS = ../BikeSyncTrainer/Config/Watch.entitlements;
+				SKIP_INSTALL = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		C734D7DF238D0CEC3218A322 /* BikeSyncUITestsRunner Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BIKESYNC_BUNDLE_ID).uitests";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				TEST_TARGET_NAME = BikeSyncTrainer;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		B0242D10E8EB868433703796 /* BikeSyncUITestsRunner Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48A3A0ABE4D97A8D6CF3E3FA /* Native.xcconfig */;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BIKESYNC_BUNDLE_ID).uitests";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				TEST_TARGET_NAME = BikeSyncTrainer;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -5984,6 +6303,33 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
+		};
+		636B960C45009A8AACD16A03 /* BikeSyncTrainer configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				72F4FBA5D2AD1D45AFDB0997 /* BikeSyncTrainer Debug */,
+				1D4E0B30D5F037523E30E1D0 /* BikeSyncTrainer Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		51C6D574468B1E3013D0D6D8 /* BikeSyncWatchApp configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E909028653CCF8A6F456C737 /* BikeSyncWatchApp Debug */,
+				4BB0C71134596D54CAC58BB6 /* BikeSyncWatchApp Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		26DB055BCA53211E825AAA3D /* BikeSyncUITestsRunner configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C734D7DF238D0CEC3218A322 /* BikeSyncUITestsRunner Debug */,
+				B0242D10E8EB868433703796 /* BikeSyncUITestsRunner Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 
