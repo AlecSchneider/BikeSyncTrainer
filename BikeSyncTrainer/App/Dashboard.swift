@@ -15,7 +15,8 @@ struct Dashboard: View {
                 VStack(spacing: short ? 10 : 20) {
                     HStack {
                         VStack(alignment: .leading, spacing: 5) {
-                            Text(ride.practice ? "SIMULATED" : session.liveClass ? "PELOTON" : "INDOOR CYCLING")
+                            Text(ride.practice ? "SIMULATED" : ride.bridged ? "PELOTON VIA QZ" :
+                                    session.liveClass ? "PELOTON" : "INDOOR CYCLING")
                                 .font(.caption.bold()).tracking(1.7).foregroundStyle(Color.lime)
                             Text(ride.title).font(.title2.bold()).lineLimit(2)
                         }
@@ -41,16 +42,21 @@ struct Dashboard: View {
                     RideClock(elapsed: session.elapsed, duration: ride.duration)
                     MetricStrip(session: session, ride: ride, wide: wide)
                     HeartCard(bpm: session.heart, best: session.heartStats.best, age: session.rider.age)
-                    if let next = ride.cues.first(where: { $0.start > session.elapsed }) {
+                    if let next = session.nextCue {
                         NextTarget(cue: next, seconds: next.start - session.elapsed)
                     }
                     if session.liveClass {
-                        if let warning = session.warning { Text(warning).foregroundStyle(.orange) }
-                        Button("Sync class time", systemImage: "clock.arrow.2.circlepath") { syncing = true }
-                            .sheet(isPresented: $syncing) {
-                                TimeCorrection(session: session, ride: ride)
-                                    .presentationDetents([.medium, .large])
-                            }
+                        if let note = session.classNote { Text(note).foregroundStyle(.orange) }
+                        if ride.bridged {
+                            Text("QZ sets the class time. Adjust the Peloton offset in QZ if targets are early or late.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        } else {
+                            Button("Sync class time", systemImage: "clock.arrow.2.circlepath") { syncing = true }
+                                .sheet(isPresented: $syncing) {
+                                    TimeCorrection(session: session, ride: ride)
+                                        .presentationDetents([.medium, .large])
+                                }
+                        }
                     }
                     if !ride.practice, let status = session.bluetooth.status {
                         Text(status).foregroundStyle(.orange).font(.footnote)
@@ -120,7 +126,7 @@ private struct MetricStrip: View {
     let wide: Bool
 
     var body: some View {
-        let cue = ride.cue(at: session.elapsed)
+        let cue = session.currentCue
         let cadence = MetricCard(title: "Cadence", unit: "rpm", value: session.cadence,
                                  stats: session.cadenceStats, band: cue?.cadence, accent: .ice)
         let output = MetricCard(title: "Output", unit: "W", value: session.watts,

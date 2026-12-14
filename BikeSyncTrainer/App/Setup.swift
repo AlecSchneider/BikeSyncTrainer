@@ -1,3 +1,4 @@
+import Network
 import SwiftUI
 
 struct Setup: View {
@@ -5,6 +6,7 @@ struct Setup: View {
     let switchRider: () -> Void
     @State private var selected: Sensor?
     @State private var login = false
+    @State private var bridgeSetup = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -25,6 +27,7 @@ struct Setup: View {
                         Text("Riding as \(session.rider.name)").foregroundStyle(.secondary)
                     }
                     AccountCard(session: session) { login = true }
+                    BridgeCard(session: session) { bridgeSetup = true }
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Devices").font(.title2.bold())
                         let layout = wide ? AnyLayout(HStackLayout(alignment: .top, spacing: 14))
@@ -55,6 +58,7 @@ struct Setup: View {
             DevicePicker(session: session, sensor: sensor).presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $login) { SignIn(session: session) }
+        .sheet(isPresented: $bridgeSetup) { BridgeSetup(session: session) }
     }
 }
 
@@ -87,7 +91,10 @@ private struct AccountCard: View {
             }
             if session.signedIn {
                 Divider()
-                if session.ignoredID != nil {
+                if session.rider.bridge != nil {
+                    Label("Direct sync is paused while the QZ bridge is on.", systemImage: "pause.circle")
+                        .font(.headline)
+                } else if session.ignoredID != nil {
                     Button("Resume class", systemImage: "play.fill") { session.resumeClass() }
                 } else {
                     Label("Waiting for you to start a Peloton workout", systemImage: "dot.radiowaves.left.and.right")
@@ -99,6 +106,151 @@ private struct AccountCard: View {
             if let warning = session.warning { Text(warning).font(.subheadline).foregroundStyle(.orange) }
         }
         .padding(18).background(Color.panel, in: RoundedRectangle(cornerRadius: 22))
+    }
+}
+
+private struct BridgeCard: View {
+    let session: Session
+    let setup: () -> Void
+
+    var body: some View {
+        let endpoint = session.rider.bridge
+        VStack(alignment: .leading, spacing: 13) {
+            HStack(spacing: 12) {
+                Image(systemName: "wifi").font(.title2.bold()).foregroundStyle(Color.ice)
+                    .frame(width: 46, height: 46).background(Color.ice.opacity(0.14), in: Circle())
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("QZ bridge").font(.title3.bold())
+                    Group {
+                        if let endpoint { Text(verbatim: endpoint.label) } else { Text("Optional • Classes from your QZ app") }
+                    }
+                    .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                }
+                Spacer()
+                Button(endpoint == nil ? "Set up" : "Change", action: setup).buttonStyle(.bordered)
+            }
+            if endpoint != nil {
+                Divider()
+                if session.ignoredID != nil {
+                    Button("Resume class", systemImage: "play.fill") { session.resumeClass() }
+                } else {
+                    Label { Text(session.bridgeNote) } icon: { Image(systemName: "dot.radiowaves.left.and.right") }
+                        .font(.headline)
+                }
+                if session.linkState == .failed {
+                    Button("Retry now", systemImage: "arrow.clockwise") { session.retryBridge() }
+                }
+                Text("QZ keeps your Peloton login. BikeSyncTrainer only reads class progress and alone controls your trainer. Switching away disconnects.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(18).background(Color.panel, in: RoundedRectangle(cornerRadius: 22))
+    }
+}
+
+private struct BridgeSetup: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var browser = QZBrowser()
+    @State private var host = ""
+    @State private var port = ""
+    let session: Session
+
+    private var manual: QZEndpoint? {
+        let endpoint = QZEndpoint.address(host: host.trimmingCharacters(in: .whitespaces), port: Int(port) ?? 0)
+        return endpoint.endpoint == nil ? nil : endpoint
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Text("Read Peloton class targets from QZ on your own phone, tablet or computer. QZ keeps the Peloton login. BikeSyncTrainer only reads class progress, never sends QZ commands and alone controls your trainer.")
+                    Text("In QZ, turn on Fake Device (Bike) and Continuous Moving. Don’t connect QZ to this trainer.")
+                }
+                Section {
+                    ForEach(browser.names, id: \.self) { name in
+                        Button { choose(.service(name: name)) } label: {
+                            Label(name, systemImage: session.rider.bridge == QZEndpoint.service(name: name) ? "checkmark.circle.fill" : "wifi")
+                        }
+                    }
+                    if browser.names.isEmpty {
+                        Text(browser.failed ? "Discovery is unavailable. Allow Local Network access in Settings or enter the address below."
+                                            : "Looking for QZ on this network…")
+                            .foregroundStyle(.secondary)
+                    }
+                } header: { Text("Nearby") } footer: { Text("QZ appears while it’s open on the same network.") }
+                Section {
+                    TextField("IP address, such as 192.168.1.20", text: $host)
+                        .keyboardType(.numbersAndPunctuation).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    TextField("Port, such as 6666", text: $port).keyboardType(.numberPad)
+                    Button("Use this address") { if let manual { choose(manual) } }.disabled(manual == nil)
+                } header: { Text("Address") } footer: {
+                    Text("Use a private address on your home network. QZ picks a new port at each launch unless you enable its user_QZWS web server under Template Settings.")
+                }
+                if session.rider.bridge != nil {
+                    Section {
+                        Button("Turn off QZ bridge", role: .destructive) {
+                            session.setBridge(nil)
+                            dismiss()
+                        }
+                    }
+                }
+                Section {
+                    Text("Use only on a trusted network. QZ’s local connection has no password or encryption, and other devices on the network can read class progress.")
+                        .font(.footnote)
+                }
+            }
+            .navigationTitle("QZ bridge")
+            .toolbar { Button("Cancel") { dismiss() } }
+        }
+        .onAppear {
+            browser.start()
+            if case let .address(savedHost, savedPort) = session.rider.bridge {
+                host = savedHost
+                port = String(savedPort)
+            }
+        }
+        .onDisappear { browser.stop() }
+    }
+
+    private func choose(_ endpoint: QZEndpoint) {
+        session.setBridge(endpoint)
+        dismiss()
+    }
+}
+
+/// Lists QZ WebSocket servers advertised with Bonjour while the setup sheet is open.
+@MainActor @Observable
+private final class QZBrowser {
+    private(set) var names: [String] = []
+    private(set) var failed = false
+    @ObservationIgnored private var browser: NWBrowser?
+
+    func start() {
+        guard browser == nil else { return }
+        let browser = NWBrowser(for: .bonjour(type: QZEndpoint.serviceType, domain: nil), using: .tcp)
+        browser.browseResultsChangedHandler = { [weak self] results, _ in
+            var found = Set<String>()
+            for result in results {
+                if case let .service(name, _, _, _) = result.endpoint { found.insert(name) }
+            }
+            let names = found.sorted()
+            MainActor.assumeIsolated { self?.names = names }
+        }
+        browser.stateUpdateHandler = { [weak self] state in
+            let failed = switch state {
+            case .failed, .waiting: true
+            default: false
+            }
+            MainActor.assumeIsolated { self?.failed = failed }
+        }
+        browser.start(queue: .main)
+        self.browser = browser
+    }
+
+    func stop() {
+        browser?.cancel()
+        browser = nil
     }
 }
 

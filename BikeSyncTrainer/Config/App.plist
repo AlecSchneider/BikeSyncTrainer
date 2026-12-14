@@ -6,6 +6,8 @@
   <key>PelotonClientID</key><string>$(PELOTON_CLIENT_ID)</string>
   <key>PelotonRedirectURI</key><string>$(PELOTON_REDIRECT_URI)</string>
   <key>NSBluetoothAlwaysUsageDescription</key><string>Pair your trainer, heart rate monitor and handlebar controls for indoor rides.</string>
+  <key>NSLocalNetworkUsageDescription</key><string>Read class progress from QZ on your own trusted network. BikeSyncTrainer never sends commands to QZ.</string>
+  <key>NSBonjourServices</key><array><string>_qzws._tcp</string></array>
   <key>UILaunchScreen</key><dict/>
   <key>UISupportedInterfaceOrientations</key>
   <array>

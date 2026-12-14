@@ -2,6 +2,16 @@
 
 QDomyos-Zwift is a Qt-based application that bridges fitness equipment (treadmills, bikes, ellipticals, rowers) with virtual training platforms like Zwift. It acts as a Bluetooth intermediary, connecting physical equipment to fitness apps while providing enhanced features like Peloton integration, power zone training, and workout programs.
 
+## BikeSyncTrainer App Store Connect record
+
+Applies only to the native SwiftUI app in `BikeSyncTrainer/`, not to the upstream Qt QDomyos-Zwift app or its identifiers. App Store Connect work for this app is limited to this single record:
+
+- App Store Connect name: BikeSyncTrainer
+- Bundle ID: `lol.a3.BikeSyncTrainer`
+- Apple app ID: `6847137783`
+- Watch app bundle ID: `lol.a3.BikeSyncTrainer.watchkitapp`
+- Developer team: `BV55QDNKYR`
+
 ## Rules
 1. Ask, dont assume. If something's unclear, ask before writing a line and no silent guesses about intent, architecture, or requirements.
 2. Simplest solution first and implement the minimum thing that works. No abstractions you didn't request.

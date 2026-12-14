@@ -45,7 +45,7 @@ final class BikeSyncFlowTests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.7))
             capture("Landscape setup")
         }
-        if !practice.isHittable { app.swipeUp() }
+        for _ in 0..<3 where !practice.isHittable { app.swipeUp() }
         practice.tap()
         let lock = app.buttons["Lock resistance"]
         XCTAssertTrue(lock.waitForExistence(timeout: 5))

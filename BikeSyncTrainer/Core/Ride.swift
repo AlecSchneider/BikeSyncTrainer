@@ -7,6 +7,8 @@ struct Rider: Codable, Identifiable, Equatable {
     var height: Double?
     var weight: Double?
     var sex: Sex = .unspecified
+    /// This rider's opt-in QZ bridge. Nil keeps the bridge off.
+    var bridge: QZEndpoint?
 
     enum Sex: String, Codable, CaseIterable {
         case unspecified, female, male, other
@@ -84,6 +86,8 @@ struct Ride: Equatable, Sendable {
     let duration: Int
     let cues: [Cue]
     var practice = false
+    /// Progress comes from QZ instead of the start time.
+    var bridged = false
 
     func cue(at seconds: Int) -> Cue? {
         cues.last { $0.start <= seconds && seconds <= $0.end }

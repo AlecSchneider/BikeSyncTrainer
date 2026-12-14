@@ -122,7 +122,7 @@ struct RootView: View {
                     }
                 }.multilineTextAlignment(.center).padding()
             } else {
-                RiderPicker(riders: riders, choose: { session = Session(rider: $0) }, edit: { edit = $0 })
+                RiderPicker(riders: riders, choose: { session = Session(rider: $0, save: store) }, edit: { edit = $0 })
                     .safeAreaInset(edge: .bottom) {
                         if !unclaimed.isEmpty {
                             Button("Remove old Peloton logins") { cleanUp = true }
@@ -166,6 +166,15 @@ struct RootView: View {
                 edit = nil
             }
         }
+    }
+
+    /// Saves one rider's own settings without touching other profiles.
+    private func store(_ rider: Rider) throws {
+        var list = riders
+        guard let index = list.firstIndex(where: { $0.id == rider.id }) else { throw CocoaError(.fileNoSuchFile) }
+        list[index] = rider
+        try profiles.save(list)
+        riders = list
     }
 
     private func load() {

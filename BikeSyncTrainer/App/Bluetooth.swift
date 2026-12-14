@@ -73,6 +73,9 @@ final class Bluetooth: NSObject, @preconcurrency CBCentralManagerDelegate, @prec
     private(set) var bpm: Int?
     var onShift: ((Int) -> Void)?
     var onControlLost: (() -> Void)?
+    /// Asked when the trainer acknowledges a write and a newer level is waiting. The level is
+    /// sent only if this still allows it, so a stale automatic target isn't applied late.
+    var allowsQueued: (() -> Bool)?
 
     private var central: CBCentralManager?
     private var scanning: Sensor?
@@ -396,7 +399,7 @@ final class Bluetooth: NSObject, @preconcurrency CBCentralManagerDelegate, @prec
             }
             canControl = true
             acknowledged = command.value
-            if let next = command.queued {
+            if let next = command.queued, allowsQueued?() == true {
                 setResistance(next)
             }
         case Gatt.buttons:
