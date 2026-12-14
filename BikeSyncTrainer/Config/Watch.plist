@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key><string>BikeSync</string>
+  <key>WKApplication</key><true/>
+  <key>WKCompanionAppBundleIdentifier</key><string>$(BIKESYNC_BUNDLE_ID)</string>
+  <key>WKBackgroundModes</key><array><string>workout-processing</string></array>
+  <key>NSHealthShareUsageDescription</key><string>Display your heart rate during a ride and send it to the paired iPhone.</string>
+  <key>NSHealthUpdateUsageDescription</key><string>Start an indoor cycling session to measure live heart rate.</string>
+</dict>
+</plist>
